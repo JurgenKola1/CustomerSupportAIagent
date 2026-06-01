@@ -1,0 +1,71 @@
+Business Name: Master Menu
+
+About:
+Master Menu is a family-owned Italian restaurant serving fresh pasta, pizza, seafood, salads, desserts, and wine. We focus on homemade recipes, friendly service, and a comfortable dining experience.
+
+Location:
+123 Main Street, Leominster, MA 01453
+
+Phone:
+(978) 555-1234
+
+Email:
+info@mastermenu.com
+
+Hours:
+Monday: Closed
+Tuesday: 11:00 AM - 9:00 PM
+Wednesday: 11:00 AM - 9:00 PM
+Thursday: 11:00 AM - 9:00 PM
+Friday: 11:00 AM - 10:00 PM
+Saturday: 11:00 AM - 10:00 PM
+Sunday: 12:00 PM - 8:00 PM
+
+Menu Highlights:
+- Margherita Pizza: $14.99
+- Pepperoni Pizza: $16.99
+- Chicken Alfredo Pasta: $18.99
+- Spaghetti Bolognese: $17.99
+- Grilled Salmon: $24.99
+- Caesar Salad: $10.99
+- Tiramisu: $8.99
+- Cannoli: $7.99
+
+Reservations:
+Customers can book a table by calling the restaurant or asking the chatbot for help. For reservations, collect the customer's first name, last name, phone number, email, number of guests, preferred date, and preferred time.
+
+Takeout:
+Takeout is available during business hours. Customers can call ahead to place an order.
+
+Delivery:
+Delivery is available through DoorDash and Uber Eats.
+
+Catering:
+Master Menu offers catering for birthdays, office lunches, family events, and small weddings. Customers should provide their name, phone number, email, event date, number of guests, and catering needs.
+
+Special Offers:
+- Tuesday Pasta Night: 15% off pasta dishes
+- Friday Date Night: 2 entrees and 1 dessert for $45
+- Lunch Special: Pizza slice, salad, and drink for $12.99
+
+Parking:
+Free parking is available behind the restaurant.
+
+Dietary Options:
+Vegetarian options are available. Gluten-free pasta is available upon request. Customers should mention allergies before ordering.
+
+Common Questions:
+Q: Do you accept reservations?
+A: Yes, reservations are accepted by phone or through the chatbot.
+
+Q: Do you offer vegan food?
+A: We have some vegetarian items, but vegan options are limited. Please call the restaurant for details.
+
+Q: Do you serve alcohol?
+A: Yes, we serve wine and beer.
+
+Q: Are you open on Mondays?
+A: No, the restaurant is closed on Mondays.
+
+Q: Do you offer catering?
+A: Yes, catering is available for events. Customers should contact us with event details.

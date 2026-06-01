@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Menu — Order Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1e3d14;
+      --green: #2d5016;
+      --green-light: #4a7c2c;
+      --gold: #c9a227;
+      --cream: #faf7f2;
+      --warm: #f0ebe3;
+      --text: #2c2419;
+      --text-muted: #6b5d4f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+
+    /* —— Site header —— */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(30, 61, 20, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .btn-admin {
+      background: var(--gold);
+      color: var(--green-dark) !important;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+    .btn-admin:hover { background: #ddb52e; color: var(--green-dark) !important; }
+    .powered-by {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-top: 0.35rem;
+    }
+    .powered-by strong { color: var(--gold); font-weight: 600; }
+
+    /* —— Hero —— */
+    .hero {
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background:
+        linear-gradient(135deg, rgba(30,61,20,0.88) 0%, rgba(45,80,22,0.75) 50%, rgba(30,61,20,0.9) 100%),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80") center/cover no-repeat;
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.03em;
+    }
+    .hero .tagline {
+      font-size: 1.15rem;
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 auto 1.75rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--green-dark);
+      box-shadow: 0 4px 20px rgba(201,162,39,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* —— Sections —— */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    section h2 {
+      font-size: 2.25rem;
+      margin: 0 0 0.5rem;
+      color: var(--green-dark);
+    }
+    .section-sub {
+      color: var(--text-muted);
+      margin: 0 0 2rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 24px rgba(44,36,25,0.06);
+      border: 1px solid rgba(45,80,22,0.08);
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      color: var(--green);
+    }
+    .card p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .menu-item {
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .menu-item strong { display: block; color: var(--green-dark); }
+    .menu-item span { color: var(--gold); font-weight: 600; }
+    .hours-block {
+      background: var(--green-dark);
+      color: #fff;
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 400px;
+    }
+    .hours-block li { margin: 0.35rem 0; }
+
+    .site-footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* —— Chat widget —— */
+    .chat-launcher {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--green-light), var(--green-dark));
+      color: #fff;
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 32px rgba(30,61,20,0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .chat-launcher:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 40px rgba(30,61,20,0.5);
+    }
+    .chat-launcher.hidden { display: none; }
+
+    .chat-widget {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1001;
+      width: min(420px, calc(100vw - 2rem));
+      height: min(620px, calc(100vh - 3rem));
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(45,80,22,0.15);
+      transform: scale(0.9) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .chat-widget.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .chat-widget.expanded {
+      width: min(520px, calc(100vw - 2rem));
+      height: min(720px, calc(100vh - 2rem));
+    }
+
+    .chat-header {
+      padding: 1rem 1rem 1rem 1.25rem;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: #fff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .chat-header-text h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-family: "Cormorant Garamond", serif;
+      color: #fff;
+    }
+    .chat-header-text p {
+      margin: 0.2rem 0 0;
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+    .chat-controls {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .chat-controls button {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chat-controls button:hover { background: rgba(255,255,255,0.28); }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: var(--warm);
+    }
+    .msg {
+      max-width: 88%;
+      padding: 0.65rem 0.9rem;
+      border-radius: 14px;
+      line-height: 1.45;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--green);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid #e5dfd6;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.error {
+      align-self: center;
+      background: #fde8e8;
+      color: #9b1c1c;
+      font-size: 0.85rem;
+    }
+    .msg.success {
+      align-self: flex-start;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
+    }
+    .typing {
+      align-self: flex-start;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .order-draft {
+      margin: 0 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: #f0f7eb;
+      border: 1px solid #c5dcc0;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+    .order-draft strong { color: var(--green); }
+    .order-draft.hidden { display: none; }
+
+    .chat-form {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-top: 1px solid #e8e4dc;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .chat-form input {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .chat-form input:focus { border-color: var(--green); }
+    .chat-form button[type="submit"] {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chat-form button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    @media (max-width: 640px) {
+      .nav-links li:not(:last-child) { display: none; }
+      .hero { min-height: 60vh; }
+      .chat-widget, .chat-widget.expanded {
+        right: 0.5rem;
+        bottom: 0.5rem;
+        width: calc(100vw - 1rem);
+        height: calc(100vh - 1rem);
+        border-radius: 14px 14px 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="/" class="logo">Master <span>Menu</span></a>
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="/admin/orders" class="btn-admin">Admin orders</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Master Menu</h1>
+      <p class="tagline">Fresh Italian-inspired dishes, warm atmosphere, and orders ready for pickup or delivery.</p>
+      <p class="powered-by">Powered by <strong>Master Menu</strong> AI ordering</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="open-chat-hero">Order with Master Menu</button>
+        <a href="#menu" class="btn btn-outline">View menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>From our kitchen</h2>
+    <p class="section-sub">Ask the Master Menu assistant for today’s specials and full menu details.</p>
+    <div class="menu-grid">
+      <div class="menu-item"><strong>Margherita Pizza</strong> Classic tomato & mozzarella <span>$14</span></div>
+      <div class="menu-item"><strong>Grilled Salmon</strong> Seasonal vegetables <span>$22</span></div>
+      <div class="menu-item"><strong>Caesar Salad</strong> Vegetarian <span>$11</span></div>
+      <div class="menu-item"><strong>Tiramisu</strong> House-made dessert <span>$8</span></div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <h2>Hours & location</h2>
+    <p class="section-sub">123 Main Street · Leominster, MA</p>
+    <div class="cards">
+      <div class="hours-block">
+        <h3 style="color:#fff;margin-top:0;">Open hours</h3>
+        <ul style="padding-left:1.2rem;margin:0;">
+          <li>Mon: Closed</li>
+          <li>Tue–Thu: 11:00 AM – 9:00 PM</li>
+          <li>Fri–Sat: 11:00 AM – 10:00 PM</li>
+          <li>Sun: 12:00 PM – 8:00 PM</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pickup & delivery</h3>
+        <p>Order through Master Menu — we’ll confirm name, phone, items, and pickup or delivery.</p>
+      </div>
+      <div class="card">
+        <h3>Reservations</h3>
+        <p>Walk-ins welcome. Groups of 6+ please call (555) 123-4567.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <h2>Visit us</h2>
+    <p class="section-sub">Free parking behind the building. Dine-in and takeout available.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Phone</h3>
+        <p>(555) 123-4567</p>
+      </div>
+      <div class="card">
+        <h3>Email</h3>
+        <p>info@mastermenu.com</p>
+      </div>
+      <div class="card">
+        <h3>Staff</h3>
+        <p>Gluten-free pasta on request. Please tell us about allergies when ordering.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© Master Menu · Powered by <strong>Master Menu</strong> AI order assistant</p>
+  </footer>
+
+  <!-- Chat launcher -->
+  <button type="button" class="chat-launcher" id="chat-launcher" aria-label="Open chat">💬</button>
+
+  <!-- Chat widget -->
+  <div class="chat-widget" id="chat-widget" role="dialog" aria-label="Master Menu assistant">
+    <div class="chat-header">
+      <div class="chat-header-text">
+        <h2>Master Menu</h2>
+        <p>Powered by Master Menu · menu, hours & orders</p>
+      </div>
+      <div class="chat-controls">
+        <button type="button" id="chat-expand" title="Resize">⤢</button>
+        <button type="button" id="chat-close" title="Close">✕</button>
+      </div>
+    </div>
+    <div id="messages">
+      <div class="msg bot">Hi! Welcome to Master Menu. Ask about our menu or hours, or tell me what you'd like to order.</div>
+    </div>
+    <div id="order-draft" class="order-draft hidden"></div>
+    <form class="chat-form" id="chat-form">
+      <input type="text" id="user-input" placeholder="Type your message…" autocomplete="off" required>
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById('messages');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+    const chatWidget = document.getElementById('chat-widget');
+    const chatLauncher = document.getElementById('chat-launcher');
+    const draftEl = document.getElementById('order-draft');
+
+    const history = [];
+    let orderDraft = {};
+    let orderSaved = false;
+
+    function openChat() {
+      chatWidget.classList.add('open');
+      chatLauncher.classList.add('hidden');
+      input.focus();
+    }
+    function closeChat() {
+      chatWidget.classList.remove('open');
+      chatLauncher.classList.remove('hidden');
+    }
+
+    document.getElementById('chat-launcher').addEventListener('click', openChat);
+    document.getElementById('chat-close').addEventListener('click', closeChat);
+    document.getElementById('chat-expand').addEventListener('click', () => {
+      chatWidget.classList.toggle('expanded');
+    });
+    document.getElementById('open-chat-hero').addEventListener('click', openChat);
+
+    function draftHasFields(draft) {
+      return Object.values(draft || {}).some(v => v);
+    }
+
+    function updateDraftPanel(draft) {
+      if (!draftHasFields(draft)) {
+        draftEl.classList.add('hidden');
+        draftEl.textContent = '';
+        return;
+      }
+      const lines = [];
+      if (draft.name) lines.push('Name: ' + draft.name);
+      if (draft.phone) lines.push('Phone: ' + draft.phone);
+      if (draft.order_items) lines.push('Order: ' + draft.order_items);
+      if (draft.order_type) lines.push('Type: ' + draft.order_type);
+      if (draft.note) lines.push('Note: ' + draft.note);
+      draftEl.innerHTML = '<strong>Order in progress</strong><br>' + lines.join('<br>');
+      draftEl.classList.remove('hidden');
+    }
+
+    function addMessage(text, role, extraClass) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (role === 'user' ? 'user' : 'bot') + (extraClass ? ' ' + extraClass : '');
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showTyping() {
+      const el = document.createElement('div');
+      el.className = 'typing';
+      el.id = 'typing';
+      el.textContent = 'Thinking…';
+      messagesEl.appendChild(el);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function hideTyping() {
+      const el = document.getElementById('typing');
+      if (el) el.remove();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      history.push({ role: 'user', content: text });
+      input.value = '';
+      sendBtn.disabled = true;
+      showTyping();
+
+      if (!draftHasFields(orderDraft)) orderSaved = false;
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: text,
+            history: history.slice(0, -1),
+            order_draft: orderDraft,
+            order_saved: orderSaved,
+          }),
+        });
+        const data = await res.json();
+        hideTyping();
+
+        if (!res.ok) {
+          addMessage(data.error || 'Something went wrong.', 'bot', 'error');
+          return;
+        }
+
+        orderDraft = data.order_draft || {};
+        updateDraftPanel(orderDraft);
+        addMessage(data.reply, 'bot', data.order_saved ? 'success' : '');
+        history.push({ role: 'assistant', content: data.reply });
+
+        if (data.order_saved) {
+          orderSaved = true;
+          orderDraft = {};
+          updateDraftPanel(orderDraft);
+        }
+      } catch (err) {
+        hideTyping();
+        addMessage('Network error. Is the server running?', 'bot', 'error');
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
