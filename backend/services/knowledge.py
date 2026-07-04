@@ -8,6 +8,7 @@ from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from pinecone import Pinecone, ServerlessSpec
+from pinecone.exceptions import NotFoundException
 
 from backend.config import EMBEDDING_DIMENSION, EMBEDDING_MODEL
 
@@ -59,8 +60,16 @@ def search_relevant_context(query: str, k: int = 4) -> str:
 
 
 def clear_index() -> None:
+    """Remove existing vectors before re-ingest. Skips empty indexes (no namespace yet)."""
     ensure_index_exists()
-    get_pinecone_client().Index(INDEX_NAME).delete(delete_all=True)
+    index = get_pinecone_client().Index(INDEX_NAME)
+    try:
+        stats = index.describe_index_stats()
+        if stats.total_vector_count == 0:
+            return
+        index.delete(delete_all=True)
+    except NotFoundException:
+        pass
 
 
 def upsert_documents(documents: list[Document]) -> int:
