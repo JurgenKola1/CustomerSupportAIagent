@@ -1,1 +1,1 @@
-"""Business logic: agent, orders, and knowledge retrieval."""
+"""Business logic: agent, conversations, and knowledge retrieval."""

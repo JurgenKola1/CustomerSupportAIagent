@@ -1,9 +1,7 @@
-# Prompts
-
 | File | Used by | Purpose |
 |------|---------|---------|
-| `order_assistant.txt` | `backend/services/agent.py` | System prompt for chat: Q&A + order collection |
+| `support_assistant.txt` | `backend/services/agent.py` | System prompt for customer support Q&A |
 
-Placeholders filled at runtime: `{restaurant_name}`, `{order_draft_json}`, `{context}`.
+Placeholders filled at runtime: `{restaurant_name}`, `{context}`.
 
-Edit this file to change tone, rules, or what the agent collects before confirming an order.
+Edit this file to change tone, rules, or how the agent handles missing information.

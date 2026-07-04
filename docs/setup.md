@@ -6,7 +6,7 @@
 - **[OpenAI API key](https://platform.openai.com/)** — chat and embeddings
 - **[Pinecone API key](https://app.pinecone.io/)** — knowledge search (RAG)
 
-**SQLite** is used for orders. It is built into Python — you do **not** install PostgreSQL, pgAdmin, or any database server.
+**SQLite** is used for conversation history. It is built into Python — you do **not** install PostgreSQL, pgAdmin, or any database server.
 
 ---
 
@@ -49,7 +49,7 @@ You do **not** need a `DATABASE_URL` with username, password, or host — that w
 
 ## 3. Create the SQLite database
 
-This creates `instance/master_menu.db` and the `orders` table:
+This creates `instance/master_menu.db` and the `conversations` + `messages` tables:
 
 ```bash
 # Windows PowerShell
@@ -65,7 +65,9 @@ export FLASK_APP=app.py
 flask db upgrade
 ```
 
-To reset orders completely, delete `instance/master_menu.db` and run `flask db upgrade` again.
+To reset conversations completely, delete `instance/master_menu.db` and run `flask db upgrade` again.
+
+If `flask db upgrade` reports an unknown revision, delete `instance/master_menu.db` and run `flask db upgrade` again (fresh schema).
 
 ---
 
@@ -94,7 +96,7 @@ flask run --host=0.0.0.0 --port=5000
 Open:
 
 - Site: http://127.0.0.1:5000
-- Admin orders: http://127.0.0.1:5000/admin/orders
+- Admin conversations: http://127.0.0.1:5000/admin/conversations
 
 ---
 
@@ -105,8 +107,8 @@ Open:
 | `No knowledge found in Pinecone` | Run `python scripts/ingest.py` |
 | Chat 500 on first message | Check `OPENAI_API_KEY` and `PINECONE_API_KEY` in `.env` |
 | `flask db upgrade` fails / corrupt DB | Delete `instance/master_menu.db`, run `flask db upgrade` again |
-| Admin shows no orders | Place a test order in chat and confirm it |
-| Wrong time on orders | Restart Flask after code updates; times use your PC’s local timezone |
+| Admin shows no conversations | Send a test message in the chat widget |
+| Wrong time on messages | Restart Flask after code updates; times use your PC’s local timezone |
 
 ---
 
@@ -115,7 +117,7 @@ Open:
 | Item | Location |
 |------|----------|
 | SQLite file | `instance/master_menu.db` |
-| Table name | `orders` |
-| View in admin | http://127.0.0.1:5000/admin/orders |
+| Tables | `conversations`, `messages` |
+| View in admin | http://127.0.0.1:5000/admin/conversations |
 
 The `instance/` folder is gitignored (your local data stays on your machine).

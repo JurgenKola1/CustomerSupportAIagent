@@ -1,46 +1,32 @@
 # Customization
 
-## Change the business knowledge
+## Change the business name
 
-1. Edit `data/restaurant_info.txt` (menu, hours, address, policies).
-2. Run `python scripts/ingest.py` to refresh Pinecone.
+Edit **`backend/config.py`** → `RESTAURANT_NAME`.
 
-Add more `.txt` files under `data/` by extending `scripts/ingest.py` to load multiple files.
+## Change what the agent says
 
-## Change how the agent behaves
+Edit **`prompts/support_assistant.txt`** — tone, rules, what to do when info is missing.
 
-Edit **`prompts/order_assistant.txt`** — tone, rules, what to collect, when to confirm.
+## Change the knowledge base
 
-Model and restaurant name defaults are in **`backend/config.py`**:
+Edit **`data/restaurant_info.txt`**, then re-run:
 
-```python
-RESTAURANT_NAME = "Master Menu"
-CHAT_MODEL = "gpt-4o-mini"
+```bash
+python scripts/ingest.py
 ```
 
 ## Change the website look
 
-Edit **`frontend/templates/index.html`** — layout, colors, hero, chat widget.
+Main page: **`frontend/templates/index.html`**.
 
-Admin table: **`frontend/templates/admin/orders.html`**.
+Admin pages: **`frontend/templates/admin/`**.
 
-## Change order storage (SQLite)
+## Change conversation storage (SQLite)
 
-Orders are stored in **`instance/master_menu.db`** (SQLite). No PostgreSQL setup is involved.
+Conversations are stored in **`instance/master_menu.db`** (SQLite). No PostgreSQL setup is involved.
 
-- **Schema:** edit `backend/models.py`, then `flask db migrate` and `flask db upgrade`.
-- **Save logic:** `backend/services/orders.py`.
-- **API:** `backend/routes/api.py` (manual POST) and `backend/routes/chat.py` (chat flow).
-- **Reset all orders:** delete `instance/master_menu.db` and run `flask db upgrade`.
-
-## Swap vector database or LLM
-
-| Piece | File to change |
-|-------|----------------|
-| Embeddings / Pinecone | `backend/services/knowledge.py` |
-| Chat model | `backend/config.py` + `backend/services/agent.py` |
-| Retrieval count | `search_relevant_context(..., k=4)` in `knowledge.py` |
-
-## Embed as a widget on another site
-
-The chat panel in `index.html` is a floating widget pattern. For other domains you need a deployed HTTPS URL and CORS on `/chat`. See the book chapter on deployment for details.
+- **Models:** `backend/models.py`
+- **Save logic:** `backend/services/conversations.py`
+- **Admin UI:** `frontend/templates/admin/conversations.html`
+- **Reset all data:** delete `instance/master_menu.db` and run `flask db upgrade`.

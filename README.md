@@ -1,13 +1,13 @@
-# Master Menu — Restaurant Order Agent
+# Master Menu — Customer Support Agent
 
-Sample project for **Building Business AI Agents** — a **Master Menu** demo restaurant site with an AI assistant that answers questions from your knowledge base and saves confirmed orders to a **local SQLite database** (no PostgreSQL or database server install required).
+Sample project for **Building Business AI Agents** — a **Master Menu** demo restaurant site with an AI assistant that answers questions from your knowledge base and saves chat conversations to a **local SQLite database** (no PostgreSQL or database server install required).
 
 ## What it does
 
 - **Public site** with menu, hours, and a floating chat widget
 - **RAG** — answers from `data/restaurant_info.txt` via Pinecone, not guesswork
-- **Order flow** — collects name, phone, items, type, note; saves on confirmation
-- **Admin** — view, delete, or clear orders at `/admin/orders`
+- **Conversation history** — every chat session is saved to SQLite for staff review
+- **Admin** — view, delete, or clear conversations at `/admin/conversations`
 
 ## What you need (and what you do not)
 
@@ -17,16 +17,16 @@ Sample project for **Building Business AI Agents** — a **Master Menu** demo re
 | OpenAI API key | pgAdmin |
 | Pinecone API key | `psycopg2` or any DB server install |
 
-Orders live in one file: **`instance/master_menu.db`** (created automatically).
+Conversations live in one file: **`instance/master_menu.db`** (created automatically).
 
 ## Main features
 
 | Feature | Technology |
 |---------|------------|
 | Web app | Flask |
-| Chat + extraction | OpenAI GPT-4o-mini (structured output) |
+| Chat replies | OpenAI GPT-4o-mini |
 | Knowledge search | OpenAI embeddings + Pinecone |
-| **Orders storage** | **SQLite** + SQLAlchemy |
+| **Conversation storage** | **SQLite** + SQLAlchemy |
 | Schema migrations | Flask-Migrate (Alembic) |
 
 ## Project layout
@@ -36,15 +36,15 @@ Orders live in one file: **`instance/master_menu.db`** (created automatically).
 ├── requirements.txt
 ├── .env.example                # API keys (copy to .env)
 ├── instance/                   # SQLite database file (created on migrate)
-│   └── master_menu.db          # Orders table lives here
+│   └── master_menu.db          # Conversations + messages live here
 ├── data/                       # Business knowledge (text)
 ├── prompts/                    # LLM system prompt
 ├── frontend/templates/         # Website + admin HTML
 ├── backend/
 │   ├── config.py               # Paths, SQLite default, model names
-│   ├── models.py               # Order model
+│   ├── models.py               # Conversation + Message models
 │   ├── routes/                 # chat, admin, API, pages
-│   └── services/               # agent, orders, knowledge (RAG)
+│   └── services/               # agent, conversations, knowledge (RAG)
 ├── scripts/ingest.py           # Load data/ → Pinecone
 ├── migrations/                 # SQLite schema (flask db upgrade)
 └── docs/                       # Setup, architecture, guides
@@ -60,13 +60,13 @@ pip install -r requirements.txt
 copy .env.example .env          # add OPENAI_API_KEY and PINECONE_API_KEY only
 
 set FLASK_APP=app.py            # Windows CMD (PowerShell: $env:FLASK_APP="app.py")
-flask db upgrade                # creates instance/master_menu.db + orders table
+flask db upgrade                # creates instance/master_menu.db + tables
 
 python scripts/ingest.py        # load menu/hours into Pinecone
 python app.py
 ```
 
-Open http://127.0.0.1:5000 · Admin: http://127.0.0.1:5000/admin/orders
+Open http://127.0.0.1:5000 · Admin: http://127.0.0.1:5000/admin/conversations
 
 Full steps: **[docs/setup.md](docs/setup.md)**
 
@@ -75,9 +75,9 @@ Full steps: **[docs/setup.md](docs/setup.md)**
 ```
 User → Frontend → POST /chat → Agent
                                   ├─ Pinecone (context from data/)
-                                  ├─ prompts/order_assistant.txt
-                                  └─ OpenAI → reply + order draft
-                                        └─ SQLite file (on confirm)
+                                  ├─ prompts/support_assistant.txt
+                                  └─ OpenAI → reply
+                                        └─ SQLite (user + assistant messages)
 ```
 
 Details: **[docs/how-it-works.md](docs/how-it-works.md)** · **[docs/architecture.md](docs/architecture.md)** · **[docs/tools-and-technologies.md](docs/tools-and-technologies.md)**
@@ -86,22 +86,18 @@ Details: **[docs/how-it-works.md](docs/how-it-works.md)** · **[docs/architectur
 
 **Questions:** “Are you open Sunday?” “How much is the margherita pizza?”
 
-**Order:**
-
-1. “I want two pepperoni pizzas for pickup”
-2. “John Smith, 978-555-1234”
-3. “Yes, confirm” → order saved to SQLite; visible under **Admin orders**
+**Conversation review:** After chatting, open **Admin → Conversations** to read the full thread for each visitor session.
 
 ## Important files
 
 | File | Role |
 |------|------|
-| `instance/master_menu.db` | SQLite database (orders) — do not commit to git |
-| `prompts/order_assistant.txt` | Agent instructions |
+| `instance/master_menu.db` | SQLite database (conversations) — do not commit to git |
+| `prompts/support_assistant.txt` | Agent instructions |
 | `data/restaurant_info.txt` | Knowledge for Pinecone (RAG) |
-| `backend/services/agent.py` | Chat + order extraction |
+| `backend/services/agent.py` | Chat + RAG replies |
 | `backend/services/knowledge.py` | Pinecone search |
-| `backend/services/orders.py` | Save orders to SQLite |
+| `backend/services/conversations.py` | Save messages to SQLite |
 | `backend/routes/chat.py` | `/chat` API |
 | `scripts/ingest.py` | Index knowledge into Pinecone |
 

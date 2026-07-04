@@ -1,1 +1,11 @@
-Single-database configuration for Flask.
+Database migrations for Flask-Migrate (Alembic).
+
+Current schema:
+- `conversations` — one row per browser chat session (`session_id`)
+- `messages` — user and assistant messages linked to a conversation
+
+Apply with:
+
+```bash
+flask db upgrade
+```

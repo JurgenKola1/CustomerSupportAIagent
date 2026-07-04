@@ -1,50 +1,35 @@
 # How it works
 
-## Two jobs for one agent
+## One job for the agent
 
-The assistant does two things in the same chat:
-
-1. **Answer questions** — hours, menu, location (from Pinecone + your data file).
-2. **Take orders** — collect name, phone, items, pickup/delivery, optional note; save when confirmed.
-
-The model sets `intent` to `general` or `ordering` each turn.
+The assistant answers customer questions about hours, menu, location, and policies using your knowledge base (Pinecone + your data file).
 
 ## One chat turn (step by step)
 
 1. User sends a message from the chat widget.
-2. Frontend posts to `POST /chat` with message, history, and current `order_draft`.
+2. Frontend posts to `POST /chat` with message, history, and `session_id` (browser session).
 3. **Retrieval:** `knowledge.search_relevant_context()` embeds the question and finds similar chunks in Pinecone.
-4. **Prompt:** `prompts/order_assistant.txt` is filled with context, restaurant name, and the draft so far.
-5. **LLM:** GPT-4o-mini returns structured JSON: reply text, updated draft, `user_confirmed`.
-6. **Save (optional):** If the user confirmed and all required fields are present, `orders.save_order()` writes to SQLite.
-7. Frontend shows the reply and updates the “Order in progress” panel.
+4. **Prompt:** `prompts/support_assistant.txt` is filled with context and restaurant name.
+5. **LLM:** GPT-4o-mini returns a reply.
+6. **Save:** User message and assistant reply are written to SQLite under that session’s conversation.
+7. Frontend shows the reply.
 
-## Order fields
+## Sessions (per visitor)
 
-| Field | Required |
-|-------|----------|
-| name | Yes |
-| phone | Yes |
-| order_items | Yes |
-| order_type | Yes (Pickup or Delivery) |
-| note | No |
+Each browser tab gets a `session_id` stored in `sessionStorage`. All messages in that session belong to one conversation in the database. Staff can review them in admin.
 
 ## Admin
 
-Staff open `/admin/orders` to see orders saved in **SQLite** (`instance/master_menu.db`). They can delete one row or clear all. Timestamps show in your computer’s local time.
+Staff open `/admin/conversations` to see all saved chats in **SQLite** (`instance/master_menu.db`). Click a conversation to read the full thread. Delete one or clear all. Timestamps show in your computer’s local time.
 
 ## Example conversation
 
 ```
 User: What time do you close on Friday?
-Bot:  [answers from knowledge base — general intent]
+Bot:  [answers from knowledge base]
 
-User: I'd like 2 pepperoni pizzas for pickup
-Bot:  [asks for name/phone — ordering intent, draft partial]
+User: Do you have gluten-free pasta?
+Bot:  [answers from knowledge base]
 
-User: John Smith, 978-555-1234
-Bot:  [summarizes order, asks to confirm]
-
-User: Yes, confirm
-Bot:  Order saved → appears in admin + confirmation message
+→ Full thread saved and visible in Admin → Conversations
 ```

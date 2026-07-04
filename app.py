@@ -1,4 +1,7 @@
-"""Entry point for local development and Flask CLI (migrations)."""
+"""Entry point for local development and Flask CLI (migrations).
+
+Customer support agent: RAG answers from Pinecone + conversation history in SQLite.
+"""
 
 from backend import create_app
 

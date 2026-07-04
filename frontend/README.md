@@ -1,12 +1,9 @@
-# Frontend — Master Menu
-
-HTML templates for the **Master Menu** restaurant site and admin panel.
+# Frontend
 
 | Path | Purpose |
 |------|---------|
-| `templates/index.html` | Public Master Menu site + floating chat (Powered by Master Menu) |
-| `templates/admin/orders.html` | Staff order dashboard |
+| `templates/index.html` | Public restaurant site + chat widget |
+| `templates/admin/conversations.html` | Staff conversation list |
+| `templates/admin/conversation_detail.html` | Full chat thread view |
 
-The browser calls the Flask API (`POST /chat`). No separate frontend build step.
-
-Orders are stored in **SQLite** on the server (`instance/master_menu.db`), not in the browser.
+Conversations are stored in **SQLite** on the server (`instance/master_menu.db`), not in the browser. The browser only keeps a `session_id` in `sessionStorage` to group messages into one conversation.

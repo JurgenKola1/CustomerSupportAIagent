@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Master Menu — Order Online</title>
+  <title>Master Menu — Customer Support</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -348,18 +348,6 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
-    .order-draft {
-      margin: 0 0.75rem;
-      padding: 0.6rem 0.75rem;
-      background: #f0f7eb;
-      border: 1px solid #c5dcc0;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      flex-shrink: 0;
-    }
-    .order-draft strong { color: var(--green); }
-    .order-draft.hidden { display: none; }
 
     .chat-form {
       display: flex;
@@ -412,7 +400,7 @@
         <li><a href="#menu">Menu</a></li>
         <li><a href="#hours">Hours</a></li>
         <li><a href="#visit">Visit</a></li>
-        <li><a href="/admin/orders" class="btn-admin">Admin orders</a></li>
+        <li><a href="/admin/conversations" class="btn-admin">Admin</a></li>
       </ul>
     </div>
   </header>
@@ -420,10 +408,10 @@
   <section class="hero">
     <div>
       <h1>Master Menu</h1>
-      <p class="tagline">Fresh Italian-inspired dishes, warm atmosphere, and orders ready for pickup or delivery.</p>
-      <p class="powered-by">Powered by <strong>Master Menu</strong> AI ordering</p>
+      <p class="tagline">Fresh Italian-inspired dishes, warm atmosphere, and friendly customer support.</p>
+      <p class="powered-by">Powered by <strong>Master Menu</strong> AI support</p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-primary" id="open-chat-hero">Order with Master Menu</button>
+        <button type="button" class="btn btn-primary" id="open-chat-hero">Chat with us</button>
         <a href="#menu" class="btn btn-outline">View menu</a>
       </div>
     </div>
@@ -454,8 +442,8 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Pickup & delivery</h3>
-        <p>Order through Master Menu — we’ll confirm name, phone, items, and pickup or delivery.</p>
+        <h3>Questions?</h3>
+        <p>Ask our AI assistant about the menu, hours, location, and policies — available anytime on this site.</p>
       </div>
       <div class="card">
         <h3>Reservations</h3>
@@ -478,13 +466,13 @@
       </div>
       <div class="card">
         <h3>Staff</h3>
-        <p>Gluten-free pasta on request. Please tell us about allergies when ordering.</p>
+        <p>Gluten-free pasta on request. Please tell us about allergies when you visit.</p>
       </div>
     </div>
   </section>
 
   <footer class="site-footer">
-    <p>© Master Menu · Powered by <strong>Master Menu</strong> AI order assistant</p>
+    <p>© Master Menu · Powered by <strong>Master Menu</strong> AI support assistant</p>
   </footer>
 
   <!-- Chat launcher -->
@@ -495,7 +483,7 @@
     <div class="chat-header">
       <div class="chat-header-text">
         <h2>Master Menu</h2>
-        <p>Powered by Master Menu · menu, hours & orders</p>
+        <p>Powered by Master Menu · menu, hours & support</p>
       </div>
       <div class="chat-controls">
         <button type="button" id="chat-expand" title="Resize">⤢</button>
@@ -503,9 +491,8 @@
       </div>
     </div>
     <div id="messages">
-      <div class="msg bot">Hi! Welcome to Master Menu. Ask about our menu or hours, or tell me what you'd like to order.</div>
+      <div class="msg bot">Hi! Welcome to Master Menu. Ask about our menu, hours, location, or anything else I can help with.</div>
     </div>
-    <div id="order-draft" class="order-draft hidden"></div>
     <form class="chat-form" id="chat-form">
       <input type="text" id="user-input" placeholder="Type your message…" autocomplete="off" required>
       <button type="submit" id="send-btn">Send</button>
@@ -519,11 +506,14 @@
     const sendBtn = document.getElementById('send-btn');
     const chatWidget = document.getElementById('chat-widget');
     const chatLauncher = document.getElementById('chat-launcher');
-    const draftEl = document.getElementById('order-draft');
 
     const history = [];
-    let orderDraft = {};
-    let orderSaved = false;
+    const SESSION_KEY = 'master_menu_session_id';
+    let sessionId = sessionStorage.getItem(SESSION_KEY);
+    if (!sessionId) {
+      sessionId = crypto.randomUUID();
+      sessionStorage.setItem(SESSION_KEY, sessionId);
+    }
 
     function openChat() {
       chatWidget.classList.add('open');
@@ -541,26 +531,6 @@
       chatWidget.classList.toggle('expanded');
     });
     document.getElementById('open-chat-hero').addEventListener('click', openChat);
-
-    function draftHasFields(draft) {
-      return Object.values(draft || {}).some(v => v);
-    }
-
-    function updateDraftPanel(draft) {
-      if (!draftHasFields(draft)) {
-        draftEl.classList.add('hidden');
-        draftEl.textContent = '';
-        return;
-      }
-      const lines = [];
-      if (draft.name) lines.push('Name: ' + draft.name);
-      if (draft.phone) lines.push('Phone: ' + draft.phone);
-      if (draft.order_items) lines.push('Order: ' + draft.order_items);
-      if (draft.order_type) lines.push('Type: ' + draft.order_type);
-      if (draft.note) lines.push('Note: ' + draft.note);
-      draftEl.innerHTML = '<strong>Order in progress</strong><br>' + lines.join('<br>');
-      draftEl.classList.remove('hidden');
-    }
 
     function addMessage(text, role, extraClass) {
       const div = document.createElement('div');
@@ -595,8 +565,6 @@
       sendBtn.disabled = true;
       showTyping();
 
-      if (!draftHasFields(orderDraft)) orderSaved = false;
-
       try {
         const res = await fetch('/chat', {
           method: 'POST',
@@ -604,8 +572,7 @@
           body: JSON.stringify({
             message: text,
             history: history.slice(0, -1),
-            order_draft: orderDraft,
-            order_saved: orderSaved,
+            session_id: sessionId,
           }),
         });
         const data = await res.json();
@@ -616,16 +583,8 @@
           return;
         }
 
-        orderDraft = data.order_draft || {};
-        updateDraftPanel(orderDraft);
-        addMessage(data.reply, 'bot', data.order_saved ? 'success' : '');
+        addMessage(data.reply, 'bot');
         history.push({ role: 'assistant', content: data.reply });
-
-        if (data.order_saved) {
-          orderSaved = true;
-          orderDraft = {};
-          updateDraftPanel(orderDraft);
-        }
       } catch (err) {
         hideTyping();
         addMessage('Network error. Is the server running?', 'bot', 'error');
