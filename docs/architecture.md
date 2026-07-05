@@ -36,7 +36,7 @@ Flask (backend/routes/chat.py)
 
 | Data | Where |
 |------|-------|
-| Menu, hours, policies (RAG) | Pinecone index (from `data/restaurant_info.txt`) |
+| Menu, hours, policies (RAG) | Pinecone index (from `data/business_info.txt`) |
 | Chat history | SQLite file `instance/master_menu.db` (local) |
 
 Pinecone and SQLite are separate. Changing menu text requires `scripts/ingest.py`. Conversations do not use Pinecone.

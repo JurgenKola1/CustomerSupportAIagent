@@ -1,10 +1,10 @@
 # Business knowledge (for Pinecone / RAG)
 
-Plain-text files here describe **Master Menu** — menu, hours, policies, etc.
+Plain-text file with your business knowledge — hours, services, policies, FAQs, etc.
 
 | File | Role |
 |------|------|
-| `restaurant_info.txt` | Loaded into **Pinecone** by `scripts/ingest.py` |
+| `business_info.txt` | Loaded into **Pinecone** by `scripts/ingest.py` |
 
 This is **not** the conversations database. Chat history is stored separately in **SQLite** (`instance/master_menu.db`).
 

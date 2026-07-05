@@ -5,7 +5,7 @@ Sample project for **Building Business AI Agents** — a **Master Menu** demo re
 ## What it does
 
 - **Public site** with menu, hours, and a floating chat widget
-- **RAG** — answers from `data/restaurant_info.txt` via Pinecone, not guesswork
+- **RAG** — answers from `data/business_info.txt` via Pinecone, not guesswork
 - **Conversation history** — every chat session is saved to SQLite for staff review
 - **Admin** — view, delete, or clear conversations at `/admin/conversations`
 
@@ -94,7 +94,7 @@ Details: **[docs/how-it-works.md](docs/how-it-works.md)** · **[docs/architectur
 |------|------|
 | `instance/master_menu.db` | SQLite database (conversations) — do not commit to git |
 | `prompts/support_assistant.txt` | Agent instructions |
-| `data/restaurant_info.txt` | Knowledge for Pinecone (RAG) |
+| `data/business_info.txt` | Knowledge for Pinecone (RAG) |
 | `backend/services/agent.py` | Chat + RAG replies |
 | `backend/services/knowledge.py` | Pinecone search |
 | `backend/services/conversations.py` | Save messages to SQLite |

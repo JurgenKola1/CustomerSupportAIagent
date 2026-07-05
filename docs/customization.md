@@ -10,7 +10,7 @@ Edit **`prompts/support_assistant.txt`** — tone, rules, what to do when info i
 
 ## Change the knowledge base
 
-Edit **`data/restaurant_info.txt`**, then re-run:
+Edit **`data/business_info.txt`**, then re-run:
 
 ```bash
 python scripts/ingest.py

@@ -10,7 +10,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
-KNOWLEDGE_FILE = DATA_DIR / "restaurant_info.txt"
+KNOWLEDGE_FILE = DATA_DIR / "business_info.txt"
 SUPPORT_ASSISTANT_PROMPT = PROMPTS_DIR / "support_assistant.txt"
 
 RESTAURANT_NAME = "Master Menu"

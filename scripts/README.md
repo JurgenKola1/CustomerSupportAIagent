@@ -2,7 +2,7 @@
 
 | Script | Command | Purpose |
 |--------|---------|---------|
-| `ingest.py` | `python scripts/ingest.py` | Chunk `data/restaurant_info.txt` and upload to Pinecone for RAG |
+| `ingest.py` | `python scripts/ingest.py` | Chunk `data/business_info.txt` and upload to Pinecone for RAG |
 
 Run from the **project root** after changing files in `data/`.
 
